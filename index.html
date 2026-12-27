@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO On-Page: Title & Meta Description -->
+  <title>MatchaBoy × Ducks Subang | Matcha & Kopi Gen Z di Alun-Alun Subang</title>
+  <meta name="description" content="MatchaBoy × Ducks x Kopi Gen Z di depan Indomaret Alun-Alun Subang. Nikmati Matcha OG, Matcha Strawberry, Butterscotch Coffee mulai Rp10.000. Promo Selasa diskon 20% + gratis ongkir & terima pesanan acara 30–100 cup." />
+  <meta name="keywords" content="matcha subang, matchaboy subang, matchaboy ducks, kopi gen z subang, minuman alun-alun subang, matcha latte subang, catering minuman subang" />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- Open Graph (Social Media Preview) -->
+  <meta property="og:title" content="MatchaBoy × Ducks Subang | Matcha & Kopi Gen Z" />
+  <meta property="og:description" content="Crafted matcha & kopi kekinian depan Indomaret Alun-Alun Subang. Mulai Rp10.000, buka setiap sore!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Cursor Glow Spotlight (Desktop) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand-logo" aria-label="Beranda MatchaBoy x Ducks">
+        <span class="logo-mark">M×D</span>
+        <span class="logo-text">MatchaBoy <span>× Ducks</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#menu">Menu</a>
+        <a href="#promo">Promo</a>
+        <a href="#event">Pesanan Acara</a>
+        <a href="#lokasi">Lokasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Buka keranjang pesanan">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-blob blob-1" aria-hidden="true"></div>
+      <div class="hero-blob blob-2" aria-hidden="true"></div>
+      <div class="particles" id="particles" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge badge-pulse hero-anim">Alun-Alun Subang • Kolaborasi Kopi Gen Z</span>
+          <h1 class="hero-anim hero-delay-1">
+            Crafted <span class="gradient-text">Matcha &amp; Kopi</span> Kekinian di Jantung Subang
+          </h1>
+          <p class="hero-desc hero-anim hero-delay-2">
+            Nikmati racikan <strong>Matcha OG</strong> yang <em>creamy</em>, kesegaran <strong>Berrycano</strong>, hingga <strong>Butterscotch Coffee</strong> dari <strong>MatchaBoy × Ducks</strong>. Harga ramah mulai Rp10.000, pas untuk teman santai sore.
+          </p>
+          <div class="hero-cta hero-anim hero-delay-3">
+            <a href="#menu" class="btn btn-primary btn-shine">Lihat Katalog Menu</a>
+            <a href="https://wa.me/6283805045897?text=Halo%20MatchaBoy%20x%20Ducks%2C%20saya%20mau%20tanya%20menu%20hari%20ini" target="_blank" rel="noopener" class="btn btn-outline">Pesan via WhatsApp</a>
+          </div>
+          <div class="hero-stats hero-anim hero-delay-4">
+            <div class="stat-item">
+              <strong class="counter" data-prefix="" data-target="10" data-suffix="K–16K">10K–16K</strong>
+              <span>Harga Terjangkau</span>
+            </div>
+            <div class="stat-item">
+              <strong class="counter" data-prefix="" data-target="16" data-suffix=".00">16.00</strong>
+              <span>Buka Setiap Sore</span>
+            </div>
+            <div class="stat-item">
+              <strong class="counter" data-prefix="30–" data-target="100" data-suffix=" Cup">30–100 Cup</strong>
+              <span>Siap untuk Acara</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-anim hero-delay-2">
+          <div class="hero-card float-card" id="tiltCard">
+            <div class="card-shine" id="cardShine" aria-hidden="true"></div>
+            <div class="visual-badge">Signature Pairing</div>
+            <h2>Matcha OG &amp; Butterscotch</h2>
+            <p>Perpaduan autentik teh hijau Jepang yang lembut dengan espresso manis gurih khas Kopi Gen Z.</p>
+            <div class="hero-card-meta">
+              <span>📍 Depan Indomaret Alun-Alun Subang</span>
+              <span>🔥 Promo Selasa: Diskon 20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNNING MARQUEE STRIP -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>MATCHABOY × DUCKS</span>
+        <span>✦</span>
+        <span>KOPI GEN Z SUBANG</span>
+        <span>✦</span>
+        <span>PROMO SELASA DISKON 20% + GRATIS ONGKIR</span>
+        <span>✦</span>
+        <span>TERIMA PESANAN ACARA 30–100 CUP</span>
+        <span>✦</span>
+        <span>MATCHABOY × DUCKS</span>
+        <span>✦</span>
+        <span>KOPI GEN Z SUBANG</span>
+        <span>✦</span>
+        <span>PROMO SELASA DISKON 20% + GRATIS ONGKIR</span>
+        <span>✦</span>
+        <span>TERIMA PESANAN ACARA 30–100 CUP</span>
+        <span>✦</span>
+      </div>
+    </div>
+
+    <!-- TENTANG KAMI -->
+    <section class="section about" id="tentang">
+      <div class="container about-grid">
+        <div class="about-text reveal-left">
+          <span class="section-eyebrow">Tentang Kami</span>
+          <h2>Satu Booth, Dua Karakter Rasa Favorit</h2>
+          <p>
+            <strong>MatchaBoy × Ducks</strong> hadir di pusat kota Subang untuk menjawab rasa ngidam minuman berkualitas tanpa harus menguras dompet. Berkolaborasi langsung dengan <strong>Kopi Gen Z</strong>, kami menggabungkan menu <em>matcha series</em> autentik dengan racikan kopi susu kekinian yang cocok untuk pelajar, mahasiswa, hingga pekerja di Subang.
+          </p>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item reveal">
+            <h3>Bahan Berkualitas</h3>
+            <p>Racikan matcha dan kopi dibuat segar saat dipesan agar rasa tetap konsisten.</p>
+          </div>
+          <div class="feature-item reveal reveal-delay-1">
+            <h3>Lokasi Strategis</h3>
+            <p>Mudah dijangkau tepat di depan Indomaret Alun-Alun Subang.</p>
+          </div>
+          <div class="feature-item reveal reveal-delay-2">
+            <h3>Layanan Pesan-Antar</h3>
+            <p>Mager keluar? Pesan cepat lewat WhatsApp dan kami antar ke area Subang.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG MENU -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Katalog Menu</span>
+          <h2>Pilihan Favorit<br />MatchaBoy × Kopi Gen Z</h2>
+          <p>Klik <strong>+ Tambah</strong> untuk memasukkan menu ke keranjang, lalu kirim pesanan otomatis ke WhatsApp.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori menu">
+          <button class="filter-btn active" data-filter="all">Semua Menu</button>
+          <button class="filter-btn" data-filter="matcha">Matcha Series</button>
+          <button class="filter-btn" data-filter="kopi">Kopi Gen Z</button>
+          <button class="filter-btn" data-filter="non-coffee">Non-Coffee</button>
+        </div>
+
+        <!-- Menu Grid (Rendered by script.js) -->
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- PROMO SPESIAL SELASA -->
+    <section class="section promo-section" id="promo">
+      <div class="container">
+        <div class="promo-banner reveal-scale">
+          <div class="promo-content">
+            <span class="badge badge-gold badge-pulse">Promo Spesial Hari Selasa</span>
+            <h2>Diskon 20% + Gratis Ongkir</h2>
+            <p>
+              Setiap hari Selasa, kami menerima pemesanan kopi dan matcha dengan potongan harga <strong>20%</strong> plus <strong>gratis ongkir</strong> langsung ke tempatmu. Jangan sampai kelewatan!
+            </p>
+          </div>
+          <a href="https://wa.me/6283805045897?text=Halo%20MatchaBoy%20x%20Ducks%2C%20saya%20mau%20klaim%20Promo%20Selasa%20Diskon%2020%25%20%2B%20Gratis%20Ongkir" target="_blank" rel="noopener" class="btn btn-gold btn-shine">Klaim Promo via WA</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESANAN ACARA / CATERING -->
+    <section class="section event-section" id="event">
+      <div class="container event-grid">
+        <div class="reveal-left">
+          <span class="section-eyebrow">Event &amp; Catering</span>
+          <h2>Terima Pesanan untuk Pernikahan &amp; Syukuran</h2>
+          <p>
+            Jadikan momen spesialmu semakin berkesan dengan sajian matcha dan kopi favorit semua tamu. Kami siap melayani pemesanan partai besar untuk area Subang dan sekitarnya.
+          </p>
+          <ul class="check-list">
+            <li>Minimal pemesanan <strong>30 – 100 cup</strong></li>
+            <li>Bisa <em>mix</em> varian MatchaBoy &amp; Kopi Gen Z</li>
+            <li>Cocok untuk pernikahan, syukuran, rapat kantor, &amp; acara kampus</li>
+          </ul>
+          <a href="https://wa.me/6283805045897?text=Halo%20MatchaBoy%20x%20Ducks%2C%20saya%20mau%20konsultasi%20pesanan%20acara%20(30-100%20cup)" target="_blank" rel="noopener" class="btn btn-primary btn-shine">Konsultasi Pesanan Acara</a>
+        </div>
+        <div class="event-card reveal-scale">
+          <div class="event-number">30–100</div>
+          <div class="event-label">Cup / Acara</div>
+          <p>Booking lebih awal via WhatsApp agar jadwal produksi dan pengantaran aman.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOKASI & JAM OPERASIONAL -->
+    <section class="section location-section" id="lokasi">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Kunjungi Kami</span>
+          <h2>Lokasi &amp; Jam Operasional</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-card reveal">
+            <h3>Alamat Booth</h3>
+            <p><strong>Depan Indomaret Alun-Alun Subang</strong><br />Kec. Subang, Kabupaten Subang, Jawa Barat</p>
+          </div>
+          <div class="info-card reveal reveal-delay-1">
+            <h3>Jam Buka</h3>
+            <p>
+              <strong>Senin – Jumat:</strong> 16.00 – 21.00 WIB<br />
+              <strong>Sabtu – Minggu:</strong> 16.00 – 22.00 WIB
+            </p>
+          </div>
+          <div class="info-card reveal reveal-delay-2">
+            <h3>Kontak &amp; Sosial Media</h3>
+            <p>
+              <strong>Instagram:</strong> <a href="https://www.instagram.com/matchaboy.ducks" target="_blank" rel="noopener">@matchaboy.ducks</a><br />
+              <strong>WhatsApp:</strong> <a href="https://wa.me/6283805045897" target="_blank" rel="noopener">+62 838-0504-5897</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 <strong>MatchaBoy × Ducks</strong> (Kolaborasi Kopi Gen Z) — Subang, Jawa Barat.</p>
+      <a href="#top" class="back-to-top">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Pesanan">
+    <div class="cart-header">
+      <h3>Keranjang Pesanan</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Tutup keranjang">✕</button>
+    </div>
+    <div class="cart-body" id="cartItems">
+      <p class="empty-cart">Keranjang masih kosong. Yuk pilih menu favoritmu!</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total Estimasi</span>
+        <strong id="cartTotal">Rp0</strong>
+      </div>
+
+      <!-- Pilihan Metode Pembayaran -->
+      <div class="payment-method">
+        <label for="paymentSelect">Metode Pembayaran</label>
+        <select id="paymentSelect" class="payment-select">
+          <option value="Cash / COD">Cash (Bayar di Booth / COD)</option>
+          <option value="DANA (Scan QR)">DANA (Scan QR &amp; Kirim Bukti di WA)</option>
+        </select>
+      </div>
+
+      <!-- Kotak QR DANA (muncul hanya jika pelanggan memilih DANA) -->
+      <div class="qris-box" id="qrisBox">
+        <p>Scan QR DANA di bawah ini (a.n. <strong>AZFAR MUHAMMAD</strong>), lalu kirim bukti bayar saat chat WA:</p>
+        <img src="assets/qris.jpg" alt="QR DANA MatchaBoy x Ducks" />
+        <small>Catatan: QR ini khusus pembayaran via aplikasi <strong>DANA</strong>.</small>
+      </div>
+
+      <button class="btn btn-primary btn-full btn-shine" id="checkoutWaBtn">Kirim Pesanan via WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
