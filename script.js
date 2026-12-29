@@ -1,4 +1,3 @@
-// Nomor WhatsApp resmi MatchaBoy x Ducks (format internasional tanpa +)
 const WHATSAPP_NUMBER = "6283805045897";
 
 // Data Menu MatchaBoy × Ducks x Kopi Gen Z
@@ -9,6 +8,7 @@ const MENU_ITEMS = [
     category: "matcha",
     tag: "Matcha Series • Best Seller",
     price: 13000,
+    img: "assets/matcha-og.jpg",
     desc: "Racikan matcha autentik yang creamy, seimbang antara manis dan pahit teh hijau."
   },
   {
@@ -16,7 +16,8 @@ const MENU_ITEMS = [
     name: "Matcha Honey",
     category: "matcha",
     tag: "Matcha Series",
-    price: 15000,
+    price: 16000,
+    img: "assets/matcha-honey.jpg",
     desc: "Perpaduan lembut matcha dengan manis alami madu yang menyegarkan."
   },
   {
@@ -25,6 +26,7 @@ const MENU_ITEMS = [
     category: "matcha",
     tag: "Matcha Series • Favorit",
     price: 16000,
+    img: "assets/matcha-strawberry.jpg",
     desc: "Layer cantik strawberry manis-asam berpadu dengan matcha yang pekat."
   },
   {
@@ -33,6 +35,7 @@ const MENU_ITEMS = [
     category: "kopi",
     tag: "Kopi Gen Z • Signature",
     price: 16000,
+    img: "assets/butterscotch.jpg",
     desc: "Espresso lembut dipadukan dengan manis gurih saus butterscotch."
   },
   {
@@ -41,6 +44,7 @@ const MENU_ITEMS = [
     category: "kopi",
     tag: "Kopi Gen Z",
     price: 13000,
+    img: "assets/gula-aren.jpg",
     desc: "Kopi susu klasik dengan sentuhan gula aren alami yang aromatik."
   },
   {
@@ -49,6 +53,7 @@ const MENU_ITEMS = [
     category: "kopi",
     tag: "Kopi Gen Z • Refreshing",
     price: 13000,
+    img: "assets/berrycano.jpg",
     desc: "Sensasi segar americano yang dipadukan dengan manis asam buah berry."
   },
   {
@@ -57,6 +62,7 @@ const MENU_ITEMS = [
     category: "kopi",
     tag: "Kopi Gen Z",
     price: 11000,
+    img: "assets/latte.jpg",
     desc: "Espresso dengan susu steamed yang lembut dan seimbang."
   },
   {
@@ -65,6 +71,7 @@ const MENU_ITEMS = [
     category: "kopi",
     tag: "Kopi Gen Z",
     price: 10000,
+    img: "assets/americano.jpg",
     desc: "Espresso segar yang ringan, sederhana, dan bikin melek."
   },
   {
@@ -73,6 +80,7 @@ const MENU_ITEMS = [
     category: "non-coffee",
     tag: "Non-Coffee",
     price: 13000,
+    img: "assets/cokelat.jpg",
     desc: "Minuman cokelat susu yang pekat, manis pas, dan disukai semua kalangan."
   }
 ];
@@ -168,6 +176,9 @@ function renderMenu(filter = "all") {
   menuGrid.innerHTML = filtered.map((item, idx) => `
     <article class="menu-card" style="animation-delay: ${idx * 65}ms">
       <div>
+        <div class="menu-img-wrap">
+          <img src="${item.img}" alt="${item.name} MatchaBoy x Ducks Kopi Gen Z Subang" class="menu-img" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        </div>
         <span class="menu-tag">${item.tag}</span>
         <h3>${item.name}</h3>
         <p>${item.desc}</p>
@@ -325,6 +336,7 @@ if (tiltCard && window.matchMedia("(hover: hover)").matches) {
 // Toggle Kotak QR DANA saat Metode Pembayaran Diganti
 const paymentSelect = document.getElementById("paymentSelect");
 const qrisBox = document.getElementById("qrisBox");
+const closeQrisBtn = document.getElementById("closeQrisBtn");
 
 if (paymentSelect && qrisBox) {
   paymentSelect.addEventListener("change", () => {
@@ -332,10 +344,56 @@ if (paymentSelect && qrisBox) {
   });
 }
 
+if (closeQrisBtn && qrisBox) {
+  closeQrisBtn.addEventListener("click", () => {
+    qrisBox.classList.remove("show");
+    if (paymentSelect) {
+      paymentSelect.value = "Cash / COD";
+    }
+  });
+}
+
+// Modal Notifikasi (Sukses & Peringatan Keranjang Kosong)
+const successModal = document.getElementById("successModal");
+const successIcon = successModal ? successModal.querySelector(".success-icon") : null;
+const successTitle = document.getElementById("successTitle");
+const successDetail = document.getElementById("successDetail");
+const closeSuccessBtn = document.getElementById("closeSuccessBtn");
+
+if (closeSuccessBtn && successModal) {
+  closeSuccessBtn.addEventListener("click", () => {
+    successModal.classList.remove("show");
+  });
+}
+
+if (successModal) {
+  successModal.addEventListener("click", (e) => {
+    if (e.target === successModal) {
+      successModal.classList.remove("show");
+    }
+  });
+}
+
+function showStatusModal({ type = "success", title, detail, buttonText = "Selesai" }) {
+  if (successIcon) {
+    successIcon.textContent = type === "warning" ? "!" : "✓";
+    successIcon.classList.toggle("warning", type === "warning");
+  }
+  if (successTitle) successTitle.textContent = title;
+  if (successDetail) successDetail.textContent = detail;
+  if (closeSuccessBtn) closeSuccessBtn.textContent = buttonText;
+  if (successModal) successModal.classList.add("show");
+}
+
 // Checkout via WhatsApp
 document.getElementById("checkoutWaBtn").addEventListener("click", () => {
   if (cart.length === 0) {
-    alert("Keranjang masih kosong. Pilih menu terlebih dahulu ya!");
+    showStatusModal({
+      type: "warning",
+      title: "Keranjang Masih Kosong",
+      detail: "Pilih menu favoritmu terlebih dahulu sebelum melanjutkan pesanan ke WhatsApp ya!",
+      buttonText: "Pilih Menu"
+    });
     return;
   }
   const paymentMethod = paymentSelect ? paymentSelect.value : "Cash / COD";
@@ -345,8 +403,22 @@ document.getElementById("checkoutWaBtn").addEventListener("click", () => {
     ? "%0A%0A(Saya sudah/akan melampirkan bukti bayar DANA di sini.)"
     : "";
 
-  const message = `Halo MatchaBoy x Ducks! Saya mau pesan:%0A${lines.join("%0A")}%0A%0ATotal Estimasi: ${formatRupiah(total)}%0AMetode Pembayaran: ${paymentMethod}${extraNote}%0AMohon konfirmasi ketersediaannya ya.`;
+  const message = `Halo MatchaBoy x Ducks [WEB]! Saya mau pesan:%0A${lines.join("%0A")}%0A%0ATotal Estimasi: ${formatRupiah(total)}%0AMetode Pembayaran: ${paymentMethod}${extraNote}%0AMohon konfirmasi ketersediaannya ya.`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+
+  // Tutup keranjang, reset isi & QR box, lalu tampilkan pop-up notifikasi
+  cart = [];
+  updateCartUI();
+  toggleCart(false);
+  if (qrisBox) qrisBox.classList.remove("show");
+  if (paymentSelect) paymentSelect.value = "Cash / COD";
+
+  showStatusModal({
+    type: "success",
+    title: "Pesanan Siap Diproses!",
+    detail: `Pesanan senilai ${formatRupiah(total)} (${paymentMethod}) sudah diteruskan ke WhatsApp. Silakan kirim chat di WhatsApp untuk konfirmasi.`,
+    buttonText: "Selesai"
+  });
 });
 
 // Fungsi Smooth Scroll "Kembali ke atas ↑"
