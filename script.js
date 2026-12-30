@@ -1,4 +1,5 @@
-const WHATSAPP_NUMBER = "6283805045897";
+// Nomor WhatsApp resmi MatchaBoy x Ducks (format internasional tanpa +)
+const WHATSAPP_NUMBER = "6283879484383";
 
 // Data Menu MatchaBoy × Ducks x Kopi Gen Z
 const MENU_ITEMS = [
